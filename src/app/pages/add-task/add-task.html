@@ -1,0 +1,20 @@
+<div class="p-6 max-w-md mx-auto bg-white rounded-xl shadow-md space-y-4">
+    <button routerLink="/" class="cursor-pointer">
+        <svg width="25" height="25" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 10 L8 24 L20 38" stroke="#22c55e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <line x1="8" y1="24" x2="40" y2="24" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <h2 class="text-2xl font-bold text-center">Add New Task</h2>
+    <ul class="list-disc pl-5 list-inside space-y-2">
+         @for(task of tasks(); track $index){
+        <li class="text-lg">{{ task }}</li>     
+         }@empty {
+        <li class="text-lg text-gray-500">Add new task now.</li>
+         } 
+    </ul>
+    <input #taskInput  type="text" class="w-full p-2 border border-gray-300 rounded" placeholder="Enter task" />
+    <button (click)="saveTask(taskInput.value)" class="w-full bg-green-500 text-white py-2 px-4 rounded hover:bg-green-700 cursor-pointer">
+        Save Task
+    </button>
+</div>
