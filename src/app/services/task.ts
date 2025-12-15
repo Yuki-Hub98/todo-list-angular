@@ -12,6 +12,22 @@ export class Task {
      this.tasks.update( currentTasks => [...currentTasks, task]);
   }
 
+  editTask(index: number, updatedTask: string) {
+    this.tasks.update( currentTasks => {
+      const tasksCopy = [...currentTasks];
+      tasksCopy[index] = updatedTask;
+      return tasksCopy;
+    } );
+  }
+
+  removeTask(index: number) {
+    this.tasks.update( currentTasks => {
+      const tasksCopy = [...currentTasks];  
+      tasksCopy.splice(index, 1);
+      return tasksCopy;
+    } );
+  }
+
   getTasks() {
     return this.tasks();
   }

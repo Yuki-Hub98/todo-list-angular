@@ -1,15 +1,77 @@
 <div class="p-6 max-w-md mx-auto bg-white rounded-xl shadow-md space-y-4">
-    <h2 class="text-2xl font-bold text-center">Task List</h2>
-    <ul class="list-disc pl-5 list-inside space-y-2">
-         @for(task of tasks(); track $index){
-        <li class="text-lg">{{ task }}</li>     
-         }@empty {
-        <li class="text-lg text-gray-500">No tasks available.</li>
-         } 
-         
-    </ul>
-    <button routerLink="/add-task"  class="w-full bg-green-500 text-white py-2 px-4 rounded hover:bg-green-700 cursor-pointer">
-        Add Task
-    </button>
+  <h2 class="text-2xl font-bold text-center">Task List</h2>
+
+  <ul class="space-y-2">
+    @for (task of tasks(); track $index) {
+
+      <li class="flex items-center gap-2">
+        
+        @if (editingIndex() !== $index) {
+          <span class="flex-1 text-lg">{{ task }}</span>
+
+          <button
+            class="text-blue-600 hover:underline cursor-pointer"
+            (click)="startEdit($index)">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor">
+            <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15.232 5.232l3.536 3.536M9 11l6.232-6.232a2.5 2.5 0 013.536 3.536L12.536 15.536a2 2 0 01-.878.513L9 17l.951-2.658a2 2 0 01.513-.878z" />
+            </svg>
+          </button>
+
+          <button
+            class="text-red-600 hover:underline cursor-pointer"
+            (click)="removeTask($index)">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor">
+            <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7h6m2 0H7m3-3h4a1 1 0 011 1v1H9V5a1 1 0 011-1z" />
+            </svg>
+          </button>
+        }
+
+        @else {
+          <input
+            class="flex-1 border rounded px-2 py-1"
+            [value]="editedTask()"
+            (input)="editedTask.set($any($event.target).value)"
+          />
+
+          <button
+            class="bg-green-500 text-white px-2 py-1 rounded"
+            (click)="saveEdit($index)">
+            Save
+          </button>
+
+          <button
+            class="bg-gray-400 text-white px-2 py-1 rounded"
+            (click)="cancelEdit()">
+            Cancel
+          </button>
+        }
+
+      </li>
+
+    } @empty {
+      <li class="text-gray-500">No tasks available.</li>
+    }
+  </ul>
+
+  <button
+    routerLink="/add-task"
+    class="w-full bg-green-500 text-white py-2 px-4 rounded hover:bg-green-700">
+    Add Task
+  </button>
 </div>
+
 
